@@ -1,0 +1,44 @@
+
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout titulo="Contacto">
+  <main class="contacto">
+    <h1>Contáctanos</h1>
+    <p>¿Tienes alguna pregunta sobre nuestros productos artesanales?</p>
+
+    <div class="tarjeta">
+      <h2>Tienda Austro</h2>
+      <p>Estamos aquí para ayudarte.</p>
+
+      <p>Correo electrónico:</p>
+      <a href="mailto:tu adrianlupercio40@gmail.com">
+        Escríbenos por correo
+      </a>
+
+      <p>Ubicación: Región Austro del Ecuador.</p>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .contacto {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .tarjeta {
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    margin-top: 30px;
+  }
+
+  a {
+    color: #795548;
+    font-weight: bold;
+  }
+</style>

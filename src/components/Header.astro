@@ -1,34 +1,97 @@
-// Header.astro · Encabezado con logo y menú de navegación
-// Astro.url.pathname nos dice en qué página estamos,
-// así marcamos el enlace activo sin escribirlo a mano.
-// replace quita la "/" final: "/productos/" → "/productos" ("/" queda igual)
-const rutaActual = Astro.url.pathname.replace(/(.)\/$/, "$1");
 
-const enlaces = [
-  { texto: "Inicio", href: "/" },
-  { texto: "Productos", href: "/productos" },
-];
+---
 ---
 
-<header class="encabezado">
-  <div class="barra">
-    <a class="marca" href="/">
-      <img src="/favicon.svg" alt="" width="36" height="36" />
-      <span>Tienda Austro</span>
-    </a>
+<header class="header">
+  <a href="/" class="logo">Tienda Austro</a>
 
-    <nav aria-label="Principal">
-      <ul class="menu">
-        {
-          enlaces.map((enlace) => (
-            <li>
-              <a href={enlace.href} class={rutaActual === enlace.href ? "activo" : ""}>
-                {enlace.texto}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-  </div>
+  <button
+    id="boton-menu"
+    class="boton-menu"
+    aria-label="Abrir menú"
+    aria-expanded="false"
+    aria-controls="menu-principal"
+  >
+    ☰
+  </button>
+
+  <nav id="menu-principal" class="menu-principal">
+    <a href="/">Inicio</a>
+    <a href="/productos">Productos</a>
+    <a href="/mapa-del-sitio">Mapa del sitio</a>
+    <a href="/contacto">Contacto</a>
+  </nav>
 </header>
+
+<style>
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 6%;
+    background: white;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    color: #795548;
+    font-size: 26px;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .menu-principal {
+    display: flex;
+    gap: 25px;
+  }
+
+  .menu-principal a {
+    color: #333;
+    text-decoration: none;
+    font-size: 17px;
+  }
+
+  .menu-principal a:hover {
+    color: #795548;
+  }
+
+  .boton-menu {
+    display: none;
+    background: #795548;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 700px) {
+    .boton-menu {
+      display: block;
+    }
+
+    .menu-principal {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      padding-top: 20px;
+    }
+
+    .menu-principal.abierto {
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  const boton = document.querySelector("#boton-menu");
+  const menu = document.querySelector("#menu-principal");
+
+  boton?.addEventListener("click", () => {
+    const abierto = menu?.classList.toggle("abierto") ?? false;
+    boton.setAttribute("aria-expanded", String(abierto));
+  });
+</script>
+
+

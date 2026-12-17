@@ -1,0 +1,51 @@
+
+---
+import Layout from "../../layouts/Layout.astro";
+import { productos } from "../../data/productos.js";
+
+export function getStaticPaths() {
+  return productos.map((producto) => ({
+    params: { id: String(producto.id) },
+    props: { producto }
+  }));
+}
+
+const { producto } = Astro.props;
+---
+
+<Layout titulo={producto.nombre}>
+  <main class="detalle">
+    <img src={producto.imagen} alt={producto.nombre} />
+
+    <div>
+      <h1>{producto.nombre}</h1>
+      <p>{producto.categoria}</p>
+      <p>{producto.descripcion}</p>
+      <strong>${Number(producto.precio).toFixed(2)}</strong>
+      <br />
+      <a href="/productos">Volver a productos</a>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .detalle {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  img {
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  @media (max-width: 650px) {
+    .detalle {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

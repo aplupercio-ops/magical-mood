@@ -1,0 +1,45 @@
+
+---
+import Layout from "../layouts/Layout.astro";
+import { categorias, crearSlug } from "../data/productos.js";
+---
+
+<Layout titulo="Mapa del sitio">
+  <main class="contenedor">
+    <h1>Mapa del sitio</h1>
+    <p>Explora todas las secciones de nuestra tienda Austro.</p>
+
+    <ul>
+      <li><a href="/">Inicio</a></li>
+      <li><a href="/productos">Todos los productos</a></li>
+      <li><a href="/contacto">Contacto</a></li>
+
+      <h2>Categorías</h2>
+
+      {categorias.map((categoria) => (
+        <li>
+          <a href={`/productos/${crearSlug(categoria)}`}>
+            {categoria}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </main>
+</Layout>
+
+<style>
+  .contenedor {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 20px;
+  }
+
+  a {
+    color: #795548;
+    text-decoration: none;
+  }
+
+  li {
+    margin: 15px;
+  }
+</style>

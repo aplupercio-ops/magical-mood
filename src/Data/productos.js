@@ -1,3 +1,4 @@
+
 export const productos = [
   {
     id: 1,
@@ -52,31 +53,46 @@ export const productos = [
     imagen: "/imagenes/bolso.svg",
     descripcion: "Bolso tejido, resistente y perfecto para el mercado.",
     destacado: false,
-  
   },
   {
-  id: 7,
-  nombre: "Figuras de tagua",
-  precio: 12.00,
-  descripcion: "Figuras decorativas elaboradas artesanalmente con tagua.",
-  imagen: "/imagenes/tagua.jpg",
-  categoria: "Artesanía"
-  
-},
-{
-  id: 8,
-  nombre: "Canasta tejida",
-  precio: 15.00,
-  descripcion: "Canasta artesanal elaborada con fibras naturales.",
-  imagen: "/imagenes/canasta.jpg",
-  categoria: "Decoración"
-},
-{
-  id:9 ,
-  nombre: "Máscara de madera",
-  precio: 22.00,
-  descripcion: "Máscara decorativa tallada artesanalmente en madera.",
-  imagen: "/imagenes/mascara.jpg",
-  categoria: "Decoración"
+    id: 7,
+    nombre: "Figuras de tagua",
+    precio: 12.00,
+    descripcion: "Figuras decorativas elaboradas artesanalmente con tagua.",
+    imagen: "/imagenes/tagua.jpg",
+    categoria: "Artesanía",
+    destacado: false,
+  },
+  {
+    id: 8,
+    nombre: "Canasta tejida",
+    precio: 15.00,
+    descripcion: "Canasta artesanal elaborada con fibras naturales.",
+    imagen: "/imagenes/canasta.jpg",
+    categoria: "Decoración",
+    destacado: false,
+  },
+  {
+    id: 9,
+    nombre: "Máscara de madera",
+    precio: 22.00,
+    descripcion: "Máscara decorativa tallada artesanalmente en madera.",
+    imagen: "/imagenes/mascara.jpg",
+    categoria: "Decoración",
+    destacado: false,
+  },
+];
+
+// Crear una dirección amigable para cada categoría.
+export function crearSlug(texto) {
+  return texto
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, "-");
 }
-]
+
+// Obtener las categorías automáticamente desde los productos.
+export const categorias = [
+  ...new Set(productos.map((producto) => producto.categoria)),
+];

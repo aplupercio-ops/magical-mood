@@ -1,14 +1,74 @@
+
 ---
-import { productos } from "../Data/productos.js";
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { productos } from "../data/productos.js";
+
+const destacados = productos.filter((producto) => producto.destacado);
 ---
 
-<section class="productos.">
-  {productos.map((producto) => (
-    <article class="tarjeta">
-      <img src={producto.imagen} alt={producto.nombre} />
-      <h3>{producto.nombre}</h3>
-      <p>{producto.descripcion}</p>
-      <strong>${producto.precio}</strong>
-    </article>
-  ))}
-</section>
+<Layout titulo="Tienda Austro">
+  <main class="contenedor">
+    <section class="portada">
+      <h1>Bienvenidos a Tienda Austro</h1>
+      <p>Descubre la riqueza artesanal de nuestra región.</p>
+      <a href="/productos" class="boton">Ver productos</a>
+    </section>
+
+    <h2>Productos destacados</h2>
+
+    <section class="productos">
+      {destacados.map((producto) => (
+        <ProductCard {...producto} />
+      ))}
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .contenedor {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+  }
+
+  .portada {
+    text-align: center;
+    padding: 50px 20px;
+  }
+
+  .portada h1 {
+    color: #795548;
+    font-size: 35px;
+  }
+
+  .productos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+  }
+
+  .boton {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #795548;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+  }
+
+  @media (max-width: 700px) {
+    .productos {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 450px) {
+    .productos {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+
+

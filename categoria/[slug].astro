@@ -1,0 +1,79 @@
+
+---
+import Layout from "../../layouts/Layout.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import Sidebar from "../../components/Sidebar.astro";
+import Migas from "../../components/Migas.astro";
+
+import {
+  productos,
+  categorias,
+  crearSlug
+} from "../../data/productos.js";
+
+export function getStaticPaths() {
+  return categorias.map((categoria) => ({
+    params: {
+      slug: crearSlug(categoria)
+    },
+    props: {
+      categoria
+    }
+  }));
+}
+
+const { categoria } = Astro.props;
+
+const deEsta = productos.filter(
+  (producto) => producto.categoria === categoria
+);
+---
+
+<Layout titulo={categoria}>
+  <main class="contenedor">
+    <Migas pasos={[
+      { texto: "Inicio", href: "/" },
+      { texto: "Productos", href: "/productos" },
+      { texto: categoria }
+    ]} />
+
+    <h1>{categoria}</h1>
+    <p>Explora nuestros productos artesanales.</p>
+
+    <div class="catalogo">
+      <Sidebar activa={categoria} />
+
+      <section class="productos">
+        {deEsta.map((producto) => (
+          <ProductCard {...producto} />
+        ))}
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .contenedor {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+  }
+
+  .catalogo {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 25px;
+  }
+
+  .productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  @media (max-width: 650px) {
+    .catalogo {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
